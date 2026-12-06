@@ -9,10 +9,13 @@ Package license: Apache-2.0
 
 Summary: Evalica, your favourite evaluation toolkit.
 
+Development: https://github.com/dustalov/evalica
+
+Documentation: https://evalica.readthedocs.io/
+
 Evalica is an evaluation toolkit for statistical analysis,
 combining fast Rust implementations with Python APIs for
 ranking, reliability, and uncertainty estimation.
-
 
 Current build status
 ====================
@@ -43,6 +46,13 @@ Current build status
               <td>
                 <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=22947&branchName=main">
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/evalica-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_is_python_mintruepython3.11.____cpython" alt="variant">
+                </a>
+              </td>
+            </tr><tr>
+              <td>osx_arm64_is_python_mintruepython3.11.____cpython</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=22947&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/evalica-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_is_python_mintruepython3.11.____cpython" alt="variant">
                 </a>
               </td>
             </tr>
