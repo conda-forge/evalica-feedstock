@@ -1,0 +1,91 @@
+schema_version: 1
+
+context:
+  name: evalica
+  version: "0.5.0"
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: d3dcf79f85cca6e7e3d2abfe33f92585aba4039994c4d8577e0f27d293297fe9
+
+build:
+  number: 0
+  skip: is_abi3 and not is_python_min
+  python:
+    version_independent: ${{ is_abi3 }}
+    entry_points:
+      - evalica = evalica.__main__:main
+  script:
+    env:
+      CARGO_PROFILE_RELEASE_STRIP: symbols
+    content:
+      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+      - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+
+requirements:
+  build:
+    - if: build_platform != host_platform
+      then:
+        - python
+        - cross-python_${{ host_platform }}
+        - maturin >=1.6,<2
+    - ${{ compiler('c') }}
+    - ${{ compiler('rust') }}
+    - ${{ stdlib('c') }}
+    - cargo-bundle-licenses
+  host:
+    - if: is_abi3
+      then: python-abi3
+    - python
+    - pip
+    - maturin >=1.6,<2
+  run:
+    - python
+    - numpy >=1.16.0
+    - pandas
+    - scipy
+
+tests:
+  - python:
+      imports:
+        - evalica
+        - evalica._brzo
+      pip_check: true
+      python_version:
+        - if: is_abi3
+          then: ${{ python_min }}.*
+        - "*"
+  - script:
+      - evalica --help
+      - python -c "import evalica; assert evalica.PYO3_AVAILABLE and evalica.SOLVER == 'pyo3'"
+  - if: is_abi3
+    then:
+      requirements:
+        run:
+          - abi3audit
+      script:
+        - if: unix
+          then: abi3audit $SP_DIR/evalica/_brzo.abi3.so -s -v --assume-minimum-abi3 ${{ python_min }}
+          else: abi3audit %SP_DIR%\evalica\_brzo.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
+
+about:
+  summary: Evalica, your favourite evaluation toolkit.
+  description: |
+    Evalica is an evaluation toolkit for statistical analysis,
+    combining fast Rust implementations with Python APIs for
+    ranking, reliability, and uncertainty estimation.
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
+  homepage: https://github.com/dustalov/evalica
+  repository: https://github.com/dustalov/evalica
+  documentation: https://evalica.readthedocs.io/
+
+extra:
+  recipe-maintainers:
+    - dustalov
