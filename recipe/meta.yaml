@@ -1,6 +1,6 @@
 {% set name = "evalica" %}
-{% set version = "0.4.3" %}
-{% set sha256 = "559f798c221399f5464f18c48c4270d66aa84aad48c460a19d1f1d48022eaba6" %}
+{% set version = "0.5.0" %}
+{% set sha256 = "d3dcf79f85cca6e7e3d2abfe33f92585aba4039994c4d8577e0f27d293297fe9" %}
 
 package:
   name: {{ name | lower }}
