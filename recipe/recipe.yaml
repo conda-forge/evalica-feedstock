@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: evalica
-  version: "0.5.0"
+  version: "0.6.0"
 
 package:
   name: ${{ name }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: d3dcf79f85cca6e7e3d2abfe33f92585aba4039994c4d8577e0f27d293297fe9
+  sha256: cb50ff2cb7e5e78bc1089b611e6ad679d74c1d24aac108966db894d7ff9675ea
 
 build:
   number: 0
@@ -45,9 +45,9 @@ requirements:
     - maturin >=1.6,<2
   run:
     - python
-    - numpy >=1.16.0
-    - pandas
-    - scipy
+    - numpy >=1.23.5
+    - pandas >=2.1
+    - scipy >=1.11
 
 tests:
   - python:
@@ -73,7 +73,7 @@ tests:
           else: abi3audit %SP_DIR%\evalica\_brzo.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
 
 about:
-  summary: Evalica, your favourite evaluation toolkit.
+  summary: "Evalica, your favourite evaluation toolkit: rankings, leaderboards with rank intervals, and annotator agreement."
   description: |
     Evalica is an evaluation toolkit for statistical analysis,
     combining fast Rust implementations with Python APIs for
