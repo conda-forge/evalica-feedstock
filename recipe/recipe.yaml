@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: evalica
-  version: "0.5.0"
+  version: "0.6.0"
 
 package:
   name: ${{ name }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: d3dcf79f85cca6e7e3d2abfe33f92585aba4039994c4d8577e0f27d293297fe9
+  sha256: cb50ff2cb7e5e78bc1089b611e6ad679d74c1d24aac108966db894d7ff9675ea
 
 build:
   number: 0
