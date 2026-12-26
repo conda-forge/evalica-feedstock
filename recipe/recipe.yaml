@@ -45,9 +45,9 @@ requirements:
     - maturin >=1.6,<2
   run:
     - python
-    - numpy >=1.16.0
-    - pandas
-    - scipy
+    - numpy >=1.23.5
+    - pandas >=2.1
+    - scipy >=1.11
 
 tests:
   - python:
@@ -73,7 +73,7 @@ tests:
           else: abi3audit %SP_DIR%\evalica\_brzo.pyd -s -v --assume-minimum-abi3 ${{ python_min }}
 
 about:
-  summary: Evalica, your favourite evaluation toolkit.
+  summary: "Evalica, your favourite evaluation toolkit: rankings, leaderboards with rank intervals, and annotator agreement."
   description: |
     Evalica is an evaluation toolkit for statistical analysis,
     combining fast Rust implementations with Python APIs for
